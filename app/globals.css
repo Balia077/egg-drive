@@ -67,19 +67,22 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --ternary: #FF7A00;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-ternary: var(--ternary);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: light) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #ffffff;
+    --foreground: #171717;
+    --ternary: #FF7A00;
   }
 }
 
