@@ -8,7 +8,6 @@ import { Button } from "@/components/ui/button";
 import {
   Form,
   FormControl,
-  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -21,18 +20,29 @@ import Link from "next/link";
 // import { createAccount, signInUser } from "@/lib/actions/user.actions";
 // import OtpModal from "@/components/OTPModal";
 
-
-const formSchema = z.object( {
-    username: z.string().min(2).max(50),
-});
-
 type FormType = "sign-in" | "sign-up";
 
+const authFormSchema = (formType: FormType) => {
+    return z.object({
+                email: z.email("Please enter a valid email address."),
+                fullName: formType === "sign-up"
+                    ? z.string().min(2, "Your name must be at least 2 characters.").max(50, "Your name must be 50 characters or fewer.")
+                    : z.string().optional(),
+    });
+};
+
 const AuthForm = ({ type }: { type: FormType }) => {
+
+    const [isLoading, setIsLoading] = useState(false);
+    const [errorMessage, setErrorMessage] = useState("");
+
+    const formSchema = authFormSchema(type);
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      username: "",
+      fullName: "",
+      email: "",
     },
   });
 
@@ -43,7 +53,7 @@ const AuthForm = ({ type }: { type: FormType }) => {
   return (
     <>
     <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5 lg:w-110">
             <h1 className="text-2xl font-bold">
                 {type === "sign-in" ? "Sign In" : "Sign Up"}
             </h1>
@@ -52,17 +62,16 @@ const AuthForm = ({ type }: { type: FormType }) => {
                     control={form.control} 
                     name="fullName" 
                     render={({ field }) => (
-                        <FormItem>
-                            <div className="shad-form-item">
-                                <FormLabel className="shad-form-label">Full Name</FormLabel>
+                        <>
+                            <FormItem className="shadow-md rounded-lg">
+                                <FormLabel className="px-2.5 text-gray-500">Full Name</FormLabel>
 
                                 <FormControl>
-                                    <Input placeholder="Enter your full name" className="shad-input" {...field} />
+                                    <Input placeholder="Enter your full name" className="outline-none py-5" {...field} />
                                 </FormControl>
-                            </div>
-                        
-                            <FormMessage className="shad-form-message" />
-                        </FormItem>
+                            </FormItem>
+                            <FormMessage className="shad-form-message mt-1 px-2.5" />
+                        </>
                     )}
                 />
             )}
@@ -71,23 +80,39 @@ const AuthForm = ({ type }: { type: FormType }) => {
                     control={form.control} 
                     name="email" 
                     render={({ field }) => (
-                        <FormItem>
-                            <div className="shad-form-item">
-                                <FormLabel className="shad-form-label">Email</FormLabel>
+                        <>
+                            <FormItem className="shadow-md rounded-lg">
+                                <FormLabel className="px-2.5 text-gray-500">Email</FormLabel>
 
                                 <FormControl>
-                                    <Input placeholder="Enter your email" type="email" className="shad-input" {...field} />
+                                    <Input placeholder="Enter your email" type="email" className="outline-none py-5" {...field} />
                                 </FormControl>
-                            </div>
-                        
-                            <FormMessage className="shad-form-message" />
-                        </FormItem>
+                            </FormItem>
+                            <FormMessage className="shad-form-message mt-1 px-2.5" />
+                        </>
                     )}
                 />
 
-            <Button type="submit" className="w-full">
-                Submit
+            <Button type="submit" className="w-full py-5 form-submit-button" disabled={isLoading}>
+                {type === "sign-in" ? "Sign In" : "Sign Up"}
+
+                {isLoading && (
+                    <Image src="/assets/icons/loader.svg" alt="loader" width={20} height={20} className="ml-1 animate-spin" />
+                )}
             </Button>
+
+            {errorMessage &&
+                <p className="text-red-500 text-sm">*{errorMessage}</p>
+            }
+
+            <div className="body-2 flex justify-center">
+                <p className="text-sm text-muted-foreground px-">
+                    {type === "sign-in" ? "Don't have an account?" : "Already have an account?"}
+                </p>
+                <Link href={type === "sign-in" ? "/sign-up" : "/sign-in"} className="ml-1 font-medium text-ternary">
+                    {type === "sign-in" ? "Sign Up" : "Sign In"}
+                </Link>
+            </div>
         </form>
     </Form>
     {/* OTP Verification */}
