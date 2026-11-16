@@ -59,7 +59,7 @@ const AuthForm = ({ type }: { type: FormType }) => {
             </h1>
             {type === 'sign-up' && (
                 <FormField 
-                    control={form.control} 
+                    control={form.control}
                     name="fullName" 
                     render={({ field }) => (
                         <>
