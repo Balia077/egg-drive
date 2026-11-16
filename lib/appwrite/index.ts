@@ -1,15 +1,18 @@
-import {Account, Avatars, Client, Databases, Storage} from "node-appwrite";
+"use server";
+
+import { Account, Avatars, Client, Databases, Storage, TablesDB } from "node-appwrite";
 import { appwriteConfig } from "./config";
 import { cookies } from "next/headers";
 
 export const createSessionClient = async () => {
+    
     const client = new Client()
         .setEndpoint(appwriteConfig.endpointUrl)
         .setProject(appwriteConfig.projectId);
 
-    const session = (await cookies()).get('appwrite-session');
+    const session = (await cookies()).get("appwrite-session");
 
-    if(!session || !session.value) throw new Error('No session');
+    if (!session || !session.value) throw new Error("No session");
 
     client.setSession(session.value);
 
@@ -19,6 +22,9 @@ export const createSessionClient = async () => {
         },
         get databases() {
             return new Databases(client);
+        },
+        get tablesDB() {
+            return new TablesDB(client);
         },
     };
 };
@@ -36,6 +42,9 @@ export const createAdminClient = async () => {
         },
         get databases() {
             return new Databases(client);
+        },
+        get tablesDB() {
+            return new TablesDB(client);
         },
         get storage() {
             return new Storage(client);
