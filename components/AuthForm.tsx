@@ -18,6 +18,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { createAccount } from "@/lib/actions/user.actions";
+import OTPModal from "./OTPModal";
 // import { createAccount, signInUser } from "@/lib/actions/user.actions";
 // import OtpModal from "@/components/OTPModal";
 
@@ -132,6 +133,10 @@ const AuthForm = ({ type }: { type: FormType }) => {
         </form>
     </Form>
     {/* OTP Verification */}
+
+    {true && (
+        <OTPModal email={form.getValues("email")} accountId={accountId} />
+        )}
     </>
   )
 };
