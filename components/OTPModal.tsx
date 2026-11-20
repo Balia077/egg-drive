@@ -1,26 +1,29 @@
+"use client";
+
 import {
   AlertDialog,
   AlertDialogAction,
-  AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-  AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
 
 import {
   InputOTP,
   InputOTPGroup,
-  InputOTPSeparator,
   InputOTPSlot,
 } from "@/components/ui/input-otp"
 import React, { useState } from "react"
 import Image from "next/image"
 import { Button } from "./ui/button"
+import { verifySecret, sendEmailOTP } from "@/lib/actions/user.actions"
+import { useRouter } from "next/navigation"
 
 const OTPModal = ({accountId, email}: {accountId: string, email: string}) => {
+
+    const router = useRouter();
 
     const [isOpen, setIsOpen] = useState(true);
     const [password, setPassword] = useState('');
@@ -31,7 +34,9 @@ const OTPModal = ({accountId, email}: {accountId: string, email: string}) => {
         setIsLoading(true);
 
         try {
-            /* Call API to verify OTP */
+            const sessionId = await verifySecret({accountId, password});
+
+            if(sessionId) router.push('/');
         } catch (error) {
             console.log("Failed to verify OTP", error);
         }
@@ -39,8 +44,8 @@ const OTPModal = ({accountId, email}: {accountId: string, email: string}) => {
     };
 
     const handleResendOtp = async () => {
-        /* Call API to Resend OTP */
-    }
+        await sendEmailOTP({email});
+    };
 
   return (
     <AlertDialog open={isOpen} onOpenChange={setIsOpen}>
