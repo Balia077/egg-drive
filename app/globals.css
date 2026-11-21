@@ -1,10 +1,35 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+/* @import "tailwindcss/preflight"; */
+@import "tailwindcss/utilities";
 
 @custom-variant dark (&:is(.dark *));
 
+ /* Remove scrollbar */
+  .remove-scrollbar::-webkit-scrollbar {
+    width: 0px;
+    height: 0px;
+    border-radius: 0px;
+  }
 
+  .remove-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .remove-scrollbar::-webkit-scrollbar-thumb {
+    background: transparent;
+    border-radius: 0px;
+  }
+
+  .remove-scrollbar::-webkit-scrollbar-thumb:hover {
+    /* background: #1e2238; */
+    background: transparent;
+  }
+
+  .recharts-responsive-container {
+    height: initial !important;
+  }
 
 :root {
 
@@ -135,7 +160,7 @@
     @apply flex items-center justify-center h-screen;
   }
   .h1 {
-    @apply text-[34px] leading-10.5 font-bold;
+    @apply text-[34px] leading-[42px] font-bold;
   }
   .h2 {
     @apply text-[24px] leading-9 font-bold;
@@ -198,6 +223,25 @@
   .shad-otp-slot {
     @apply flex size-10 items-center justify-center rounded-xl border border-input bg-background text-2xl font-medium shadow-xs outline-none transition-colors sm:size-12;
   }
+}
+
+.main-content {
+  @apply h-full flex-1 overflow-auto px-5 py-7 sm:mr-7 sm:rounded-[30px] md:mb-7 md:px-9 md:py-10;
+}
+
+/* Header */
+.header {
+  @apply hidden items-center justify-between gap-5 p-5 sm:flex lg:py-7 xl:gap-10;
+}
+.header-wrapper {
+  @apply min-w-fit gap-4;
+}
+.sign-out-button {
+  @apply h-[52px] min-w-[54px] items-center rounded-full p-0 shadow-none transition-all;
+}
+
+.sidebar {
+  @apply hidden h-screen w-[90px] flex-col overflow-auto px-5 py-7 sm:flex lg:w-[280px] xl:w-[325px];
 }
 
 @layer base {
