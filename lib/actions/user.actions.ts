@@ -5,6 +5,7 @@ import { createAdminClient } from "../appwrite";
 import { appwriteConfig } from "../appwrite/config";
 import { parseStringify } from "../utils";
 import { cookies } from "next/headers";
+import { avatarPlaceholderUrl } from "@/constants";
 
 const getUserByEmail = async (email: string) => {
     const { databases } = await createAdminClient();
@@ -51,7 +52,7 @@ export const createAccount = async ({ fullName, email }: {fullName: string; emai
             {
                 fullName,
                 email,
-                avatar: "https://imgs.search.brave.com/CsC1eAjOnfEtK9JLYHHz5c-cdaNL1XHVkWOLPMJPsFM/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pLnBp/bmltZy5jb20vb3Jp/Z2luYWxzLzdjLzlk/L2YwLzdjOWRmMDll/ZjczNzMxMjg3NjMz/NTA1YjdhMjI4OTVh/LmpwZw",
+                avatar: avatarPlaceholderUrl,
                 accountId
             },
         );

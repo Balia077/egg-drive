@@ -241,7 +241,26 @@
 }
 
 .sidebar {
-  @apply hidden h-screen w-[90px] flex-col overflow-auto px-5 py-7 sm:flex lg:w-[280px] xl:w-[325px];
+  @apply hidden h-screen w-[90px] flex-col overflow-auto px-5 py-7 gap-10 sm:flex lg:w-[280px] xl:w-[325px];
+}
+.sidebar-nav-item {
+  @apply flex gap-4 rounded-xl lg:w-full justify-center lg:justify-start items-center lg:px-[30px] h-[52px] lg:rounded-full;
+}
+.shad-active {
+  @apply text-white;
+}
+.sidebar-user-info {
+  @apply flex items-center justify-center gap-2 rounded-full p-1 lg:justify-start lg:p-3;
+}
+.sidebar-user-avatar {
+  @apply aspect-square w-10 rounded-full object-cover;
+}
+
+.nav-icon {
+  @apply w-6 filter invert opacity-25;
+}
+.nav-icon-active {
+  @apply invert-0 opacity-100;
 }
 
 @layer base {
