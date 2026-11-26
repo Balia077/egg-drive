@@ -262,6 +262,9 @@
 .nav-icon-active {
   @apply invert-0 opacity-100;
 }
+.mobile-header {
+  @apply flex h-[60px] justify-between px-5 sm:hidden;
+}
 
 @layer base {
   * {

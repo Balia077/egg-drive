@@ -6,7 +6,13 @@ import { avatarPlaceholderUrl, navItems } from '@/constants'
 import { usePathname } from 'next/navigation'
 import { cn } from 'cn'
 
-const Sidebar = () => {
+interface Props {
+  fullName: string,
+  avatar: string,
+  email: string,
+}
+
+const Sidebar = ({fullName, avatar, email}: Props) => {
 
   const pathname = usePathname();
 
@@ -32,11 +38,11 @@ const Sidebar = () => {
 
       {/* <Image src="/assets/images/files-2.png" alt="logo" height={150} width={150} /> */}
       <div className='sidebar-user-info bg-ternary/10 text-gray-500'>
-            <Image src={avatarPlaceholderUrl} alt='Avatar' width={44} height={44} className='sidebar-user-avatar' />
-            {/* <div className='hidden lg:block'>
+            <Image src={avatar} alt='Avatar' width={44} height={44} className='sidebar-user-avatar' />
+            <div className='hidden lg:block'>
                 <p className='subtitle-2 capitalize'>{fullName}</p>
                 <p className='caption'>{email}</p>
-            </div> */}
+            </div>
       </div>
   </aside>
 }
