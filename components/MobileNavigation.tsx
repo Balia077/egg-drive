@@ -16,6 +16,7 @@ import { navItems } from '@/constants'
 import Link from 'next/link'
 import { cn } from 'cn'
 import FileUploader from './FileUploader'
+import { signOutUser } from '@/lib/actions/user.actions'
 
 interface Props {
   ownerId: string;
@@ -68,7 +69,7 @@ const MobileNavigation = ({ownerId, accountId, fullName, avatar, email}: Props) 
             <button 
             type='submit' 
             className='mobile-sign-out-button h5 flex-center bg-ternary/10 hover:bg-ternary/20' 
-            onClick={() => {}}
+            onClick={async () => await signOutUser()}
             >
               <Image src="/assets/icons/logout.svg" alt="logo" width={24} height={24}/>
               <p>Logout</p>
