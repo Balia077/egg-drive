@@ -14,6 +14,8 @@ import Image from 'next/image'
 import { usePathname } from 'next/navigation';
 import { navItems } from '@/constants'
 import Link from 'next/link'
+import { cn } from 'cn'
+import FileUploader from './FileUploader'
 
 interface Props {
   ownerId: string;
@@ -47,19 +49,30 @@ const MobileNavigation = ({ownerId, accountId, fullName, avatar, email}: Props) 
               <Separator className="mb-4 bg-gray-300/20" />
             </SheetTitle>
 
-            <nav className='mobile-nav'>
+            <nav className='mobile-nav h5'>
               <ul className='mobile-nav-list'>
                 {navItems.map(({url, name, icon}) => (
                 <Link key={name} href={url} className='lg:w-full'>
-                  <li className={cn("sidebar-nav-item h5", pathname === url && "shad-active bg-ternary shadow-2xl")}>
+                  <li className={cn("mobile-nav-item h5", pathname === url && "shad-active bg-ternary shadow-2xl")}>
                     <Image src={icon} alt={name} width={24} height={24} className={cn('nav-icon', pathname === url &&  'nav-icon-active')} />
-                    <p className='hidden lg:block'>{name}</p>
+                    <p>{name}</p>
                   </li>
                 </Link>
               ))}
               </ul>
             </nav>
-
+            <Separator className='my-5 bg-gray-200/20' />
+            <div className='flex flex-col justify-between gap-5 pb-5'>
+                <FileUploader />
+            </div>
+            <button 
+            type='submit' 
+            className='mobile-sign-out-button h5 flex-center bg-ternary/10 hover:bg-ternary/20' 
+            onClick={() => {}}
+            >
+              <Image src="/assets/icons/logout.svg" alt="logo" width={24} height={24}/>
+              <p>Logout</p>
+            </button>
         </SheetContent>
       </Sheet>
   </header>
