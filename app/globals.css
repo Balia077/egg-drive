@@ -283,6 +283,24 @@
 .mobile-sign-out-button {
   @apply flex h-[52px] w-full items-center gap-4 rounded-full bg-ternary/10 px-6 text-ternary shadow-none transition-all hover:bg-ternary/20;
 }
+.uploader-preview-list {
+  @apply fixed bottom-10 right-10 z-50 flex size-full h-fit max-w-[480px] flex-col gap-3 rounded-[20px] bg-white p-7;
+}
+.sidebar-nav-item {
+  @apply flex text-gray-500 gap-4 rounded-xl lg:w-full justify-center lg:justify-start items-center lg:px-[30px] h-[52px] lg:rounded-full;
+}
+.preview-item-name {
+  @apply mb-2 line-clamp-1 max-w-[300px];
+}
+
+/* Thumbnail */
+  .thumbnail {
+    @apply size-[50px] min-w-[50px] overflow-hidden rounded-full bg-ternary/10;
+  }
+  .thumbnail-image {
+    @apply size-full object-cover object-center;
+  }
+
 
 @layer base {
   * {
