@@ -7,6 +7,7 @@ import { cn } from 'cn';
 import Image from 'next/image';
 import { convertFileToUrl, getFileType } from '@/lib/utils';
 import Thumbnail from './Thumbnail';
+import { MAX_FILE_SIZE } from '@/constants';
 
 interface Props {
   ownerId: string,
@@ -16,14 +17,28 @@ interface Props {
 
 const FileUploader = ({ownerId, accountId, className}: Props) => {
 
+  // const {toast} = useToast();
+
   const [files, setFiles] = useState<File[]>([]);
 
   const onDrop = useCallback(async (acceptedFiles: File[]) => {
     setFiles(prevFiles => [...prevFiles, ...acceptedFiles]);
+
+    const uploadPromises = acceptedFiles.map(async (file) => {
+      if(file.size > MAX_FILE_SIZE) {
+        setFiles((prevFiles) => prevFiles.filter((f) => f.name !== file.name));
+
+
+      }
+    })
   }, []);
 
   const {getRootProps, getInputProps, isDragActive} = useDropzone({onDrop});
 
+  const handleRemoveFile = (e: React.MouseEvent<HTMLImageElement>, fileName: string) => {
+    e.stopPropagation();
+    setFiles(prevFiles => prevFiles.filter((file) => file.name !== fileName));
+  }
   return (
     <div {...getRootProps()} className='cursor-pointer'>
       <input {...getInputProps()} />
@@ -39,14 +54,21 @@ const FileUploader = ({ownerId, accountId, className}: Props) => {
             const {type, extension} = getFileType(file.name);
 
             return (
-              <li key={`${file.name}-${index}`} className='uploader-preview-item h5'>
+              <li key={`${file.name}-${index}`} className='uploader-preview-item h5 flex items-center justify-between gap-4'>
                 <div className="flex items-center gap-3">
                     <Thumbnail type={type} extension={extension} url={convertFileToUrl(file)} />
-                    <div className='preview-item-name subtitle-2'>
-                        {file.name}
-                        <Image src="/assets/icons/file-loader.gif" width={24} height={24} alt="Loader" className='w-auto h-auto' />
+                    <div className="flex flex-col">
+                      <p className="preview-item-name subtitle-2">{file.name}</p>
+                      <Image
+                        src="/assets/icons/file-loader.gif"
+                        width={80}
+                        height={24}
+                        alt="Loader"
+                        unoptimized
+                      />
                     </div>
-                </div>
+                  </div>
+                  <Image className="shrink-0 cursor-pointer" src="/assets/icons/remove.svg" width={24} height={24} alt="Remove" onClick={(e) => handleRemoveFile(e, file.name)} />
               </li>
             )
           })}
