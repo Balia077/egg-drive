@@ -301,6 +301,10 @@
     @apply size-full object-cover object-center;
   }
 
+  .error-toast {
+    @apply bg-ternary rounded-[10px];
+  }
+
 
 @layer base {
   * {

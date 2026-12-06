@@ -19,14 +19,14 @@ import FileUploader from './FileUploader'
 import { signOutUser } from '@/lib/actions/user.actions'
 
 interface Props {
-  ownerId: string;
+  $id: string;
   accountId: string;
   fullName: string;
   avatar: string;
   email: string;
 }
 
-const MobileNavigation = ({ownerId, accountId, fullName, avatar, email}: Props) => {
+const MobileNavigation = ({$id: ownerId, accountId, fullName, avatar, email}: Props) => {
 
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
@@ -64,7 +64,7 @@ const MobileNavigation = ({ownerId, accountId, fullName, avatar, email}: Props) 
             </nav>
             <Separator className='my-5 bg-gray-200/20' />
             <div className='flex flex-col justify-between gap-5 pb-5'>
-                <FileUploader />
+                <FileUploader ownerId={ownerId} accountId={accountId} />
             </div>
             <button 
             type='submit' 
