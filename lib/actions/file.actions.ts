@@ -8,54 +8,62 @@ import { constructFileUrl, getFileType, parseStringify } from "../utils";
 import { revalidatePath } from "next/cache";
 import { getCurrentUser } from "./user.actions";
 
-const handleError = (error: unknown, message: string) => {
+const handleError = (error: unknown, message: string): never => {
   console.log(error, message);
   throw error;
-}
+};
 
-export const uploadFile = async ({file, ownerId, accountId, path}: UploadFileProps) => {
-    const {storage, databases} = await createAdminClient();
+export const uploadFile = async ({ file, ownerId, accountId, path }: UploadFileProps) => {
+  const { storage, databases } = await createAdminClient();
 
-    try {
-      const inputFile = InputFile.fromBuffer(file, file.name);
+  try {
+    const inputFile = InputFile.fromBuffer(file, file.name);
 
-      const bucketFile = await storage.createFile(appwriteConfig.bucketId, ID.unique(), inputFile);
+    const bucketFile = await storage.createFile(
+      appwriteConfig.bucketId,
+      ID.unique(),
+      inputFile,
+    );
 
-      const fileDocument = {
-        type: getFileType(bucketFile.name).type,
-        name: bucketFile.name,
-        url: constructFileUrl(bucketFile.$id),
-        extension: getFileType(bucketFile.name).extension,
-        size: bucketFile.sizeOriginal,
-        owner: ownerId,
-        accountId,
-        users: [],
-        bucketFileId: bucketFile.$id,
-      };
+    const fileType = getFileType(bucketFile.name);
 
-      const newFile = await databases.createDocument(
+    const fileDocument = {
+      type: fileType.type,
+      name: bucketFile.name,
+      url: constructFileUrl(bucketFile.$id),
+      extension: fileType.extension,
+      size: bucketFile.sizeOriginal,
+      owner: ownerId, // must be the user DOCUMENT $id, not the Auth accountId
+      accountId,
+      users: [],
+      bucketFileId: bucketFile.$id,
+    };
+
+    const newFile = await databases
+      .createDocument(
         appwriteConfig.databaseId,
         appwriteConfig.filesCollectionId,
         ID.unique(),
         fileDocument,
-      ).catch(async (error: unknown) => {
+      )
+      .catch(async (error: unknown) => {
         await storage.deleteFile(appwriteConfig.bucketId, bucketFile.$id);
-        handleError(error, "Failed to create file document");
+        return handleError(error, "Failed to create file document");
       });
 
-      revalidatePath(path);
+    revalidatePath(path);
 
-      return parseStringify(newFile);
-    } catch(error) {
-      handleError(error, "Failed to upload file");
-    }
+    return parseStringify(newFile);
+  } catch (error) {
+    handleError(error, "Failed to upload file");
+  }
 };
 
 const createQueries = (currentUser: Models.Document) => {
   const queries = [
     Query.or([
-      Query.equal('owner', [currentUser.$id]),
-      Query.contains('users', [currentUser.email]),
+      Query.equal("owner", [currentUser.$id]),
+      Query.contains("users", [currentUser.email]),
     ]),
   ];
 
@@ -63,17 +71,14 @@ const createQueries = (currentUser: Models.Document) => {
 };
 
 export const getFiles = async () => {
-  const {databases} = await createAdminClient();
+  const { databases } = await createAdminClient();
 
   try {
-    const currentUser = await getCurrentUser()
+    const currentUser = await getCurrentUser();
 
-    if(!currentUser) throw new Error("User not fount");
+    if (!currentUser) throw new Error("User not found");
 
     const queries = createQueries(currentUser);
-
-    // console.log({currentUser, queries});
-
 
     const files = await databases.listDocuments(
       appwriteConfig.databaseId,
@@ -81,10 +86,34 @@ export const getFiles = async () => {
       queries,
     );
 
-    // console.log(files);
+    // Collect owner IDs that are still plain strings (not already expanded)
+    const ownerIds = [
+      ...new Set(
+        files.documents
+          .map((f) => f.owner)
+          .filter((o): o is string => typeof o === "string"),
+      ),
+    ];
 
-    return parseStringify(files);
-  } catch(error) {
+    let userMap = new Map<string, Models.Document>();
+
+    if (ownerIds.length > 0) {
+      const users = await databases.listDocuments(
+        appwriteConfig.databaseId,
+        appwriteConfig.usersCollectionId,
+        [Query.equal("$id", ownerIds), Query.limit(ownerIds.length)],
+      );
+
+      userMap = new Map(users.documents.map((u) => [u.$id, u]));
+    }
+
+    const documents = files.documents.map((f) => ({
+      ...f,
+      owner: typeof f.owner === "string" ? userMap.get(f.owner) ?? null : f.owner,
+    }));
+
+    return parseStringify({ ...files, documents });
+  } catch (error) {
     handleError(error, "Failed to get files");
   }
-}
+};
