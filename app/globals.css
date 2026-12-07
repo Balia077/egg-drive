@@ -294,17 +294,33 @@
 }
 
 /* Thumbnail */
-  .thumbnail {
-    @apply size-[50px] min-w-[50px] overflow-hidden rounded-full bg-ternary/10;
-  }
-  .thumbnail-image {
-    @apply size-full object-cover object-center;
-  }
+.thumbnail {
+  @apply size-[50px] min-w-[50px] overflow-hidden rounded-full bg-ternary/10;
+}
+.thumbnail-image {
+  @apply size-full object-cover object-center;
+}
 
-  .error-toast {
-    @apply bg-ternary rounded-[10px];
-  }
+.error-toast {
+  @apply bg-ternary rounded-[10px];
+}
 
+/* Type page */
+.page-container {
+  @apply mx-auto flex w-full max-w-7xl flex-col items-center gap-8;
+}
+.total-size-section {
+  @apply flex mt-2 flex-col justify-between sm:flex-row sm:items-center;
+}
+.sort-container {
+  @apply mt-5 flex items-center sm:mt-0 sm:gap-3;
+}
+.empty-list {
+  @apply mt-10 text-center text-gray-500;
+}
+.file-list {
+  @apply grid w-full gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4;
+}
 
 @layer base {
   * {
