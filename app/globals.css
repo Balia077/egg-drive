@@ -341,6 +341,26 @@
   @apply !mx-0 h-[40px] w-full flex-1 text-gray-50;
 }
 
+.file-details-thumbnail {
+  @apply !mb-1 flex items-center gap-3 rounded-xl border border-gray-400/40 bg-gray-100/50 p-3;
+}
+.file-details-label {
+  @apply w-[30%] text-gray-600;
+}
+.file-details-value {
+  @apply flex-1;
+}
+
+.share-wrapper {
+  @apply !mt-2 space-y-2;
+}
+.share-input-field {
+  @apply h-[52px] w-full rounded-full border px-4;
+}
+.share-remove-user {
+  @apply rounded-full bg-transparent text-gray-500 shadow-none hover:bg-transparent;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
