@@ -298,7 +298,7 @@
   @apply size-[50px] min-w-[50px] overflow-hidden rounded-full bg-ternary/10;
 }
 .thumbnail-image {
-  @apply size-full object-cover object-center;
+  @apply size-full object-cover object-center items-center justify-center;
 }
 
 .error-toast {
