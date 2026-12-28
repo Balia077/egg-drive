@@ -1,11 +1,43 @@
-import React from 'react'
+"use client";
+
+import React from "react";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { usePathname, useRouter } from "next/navigation";
+import { sortTypes } from "@/constants";
 
 const Sort = () => {
-  return (
-    <div>
-      Sort
-    </div>
-  )
-}
+  const path = usePathname();
+  const router = useRouter();
 
-export default Sort
+  const handleSort = (value: string) => {
+    router.push(`${path}?sort=${value}`);
+  };
+
+  return (
+    <Select onValueChange={handleSort} defaultValue={sortTypes[0].value}>
+      <SelectTrigger className="sort-select shad-no-focus">
+        <SelectValue placeholder={sortTypes[0].value} />
+      </SelectTrigger>
+      <SelectContent className="shadow-2xl">
+        {sortTypes.map((sort) => (
+          <SelectItem
+            key={sort.label}
+            value={sort.value}
+            className="cursor-pointer"
+          >
+            {sort.label}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  );
+};
+
+export default Sort;
